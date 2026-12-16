@@ -1,0 +1,48 @@
+{
+  "values": [
+    {
+      "id": "roots:duck",
+      "required": false
+    },
+    {
+      "id": "roots:beetle",
+      "required": false
+    },
+    {
+      "id": "roots:deer",
+      "required": false
+    },
+    {
+      "id": "roots:fennec",
+      "required": false
+    },
+    {
+      "id": "roots:tan_sprout",
+      "required": false
+    },
+    {
+      "id": "roots:green_sprout",
+      "required": false
+    },
+    {
+      "id": "roots:red_sprout",
+      "required": false
+    },
+    {
+      "id": "roots:snow_sprout",
+      "required": false
+    },
+    {
+      "id": "roots:purple_sprout",
+      "required": false
+    },
+    {
+      "id": "roots:melody_sprout",
+      "required": false
+    },
+    {
+      "id": "roots:jerboa",
+      "required": false
+    }
+  ]
+}

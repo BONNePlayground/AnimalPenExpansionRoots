@@ -1,0 +1,119 @@
+{
+  "entity": "roots:snow_sprout",
+  "required_mods": [
+    "roots"
+  ],
+  "interactions": [
+    {
+      "id": "feeding",
+      "items": [
+        "#roots:tempt/sprout"
+      ],
+      "conditions": [
+        {
+          "type": "amount",
+          "operator": ">=",
+          "value": 2
+        },
+        {
+          "type": "amount",
+          "operator": "<",
+          "value": -1
+        }
+      ],
+      "even_entity_count": true,
+      "consumer": {
+        "type": "consume",
+        "limit_to_stack": true
+      },
+      "cooldown": {
+        "type": "linear",
+        "base": 1160,
+        "delta": 20,
+        "limit": 6000
+      },
+      "run_functions": [
+        {
+          "id": "animal_pen:feeding"
+        }
+      ],
+      "finish_functions": [
+        {
+          "id": "animal_pen_expansion_roots:sprout_gift"
+        }
+      ],
+      "text_lines": [
+        {
+          "short_text": "display.animal_pen.ready",
+          "long_text": "display.animal_pen.food_ready",
+          "result_item": [
+            "#roots:tempt/sprout"
+          ],
+          "visibility": "ready"
+        },
+        {
+          "short_text": "display.animal_pen.cooldown",
+          "long_text": "display.animal_pen.food_cooldown",
+          "result_item": [
+            "#roots:tempt/sprout"
+          ],
+          "visibility": "cooldown",
+          "parameters": [
+            "[cooldown]"
+          ]
+        }
+      ],
+      "redstone_signal": 1,
+      "ordering": 10
+    },
+    {
+      "id": "feeding_not_enough",
+      "conditions": [
+        {
+          "type": "amount",
+          "operator": "<",
+          "value": 2
+        }
+      ],
+      "text_lines": [
+        {
+          "long_text": "display.animal_pen.requires_food",
+          "main_item": [
+            "#roots:tempt/sprout"
+          ],
+          "result_item": [
+            "#roots:tempt/sprout"
+          ],
+          "visibility": "on_match",
+          "parameters": [
+            "2"
+          ]
+        }
+      ],
+      "ordering": 10
+    },
+    {
+      "id": "feeding_max_reached",
+      "conditions": [
+        {
+          "type": "amount",
+          "operator": ">=",
+          "value": -1
+        }
+      ],
+      "text_lines": [
+        {
+          "long_text": "display.animal_pen.reached_max",
+          "main_item": [
+            "#roots:tempt/sprout"
+          ],
+          "result_item": [
+            "#roots:tempt/sprout"
+          ],
+          "visibility": "on_match"
+        }
+      ],
+      "ordering": 10
+    }
+  ]
+}

@@ -7,19 +7,18 @@ import lv.id.bonne.animalpen.expansion.roots.AnimalPenExpansionRoots;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.DataGenerator;
 import net.minecraft.data.PackOutput;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 
 
-@EventBusSubscriber(bus = EventBusSubscriber.Bus.MOD)
+/**
+ * NeoForge data generation. Run with `gradle runData`. The listener is added in the mod constructor.
+ */
 public class AnimalPenExpansionRootsDataGen
 {
-    @SubscribeEvent
     public static void gatherData(GatherDataEvent event)
     {
         DataGenerator generator = event.getGenerator();
-        PackOutput packOutput = event.getGenerator().getPackOutput();
+        PackOutput packOutput = generator.getPackOutput();
         CompletableFuture<HolderLookup.Provider> lookupProvider = event.getLookupProvider();
 
         generator.addProvider(event.includeServer(),

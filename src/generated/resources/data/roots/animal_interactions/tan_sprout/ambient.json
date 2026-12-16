@@ -1,0 +1,18 @@
+{
+  "entity": "roots:tan_sprout",
+  "required_mods": [
+    "roots"
+  ],
+  "interactions": [
+    {
+      "id": "ambient",
+      "cooldown": {
+        "type": "random",
+        "min": 1200,
+        "max": 6000
+      },
+      "sound": "roots:mob.sprout.ambient",
+      "ordering": 90
+    }
+  ]
+}
