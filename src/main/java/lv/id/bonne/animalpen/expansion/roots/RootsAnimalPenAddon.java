@@ -24,6 +24,7 @@ public class RootsAnimalPenAddon implements AnimalPenAddon
     {
         // The aviary marks mobs as airborne, and the owl model then shows its flying pose.
         // Put the owl back on the ground, so it stands on the aviary floor.
+        // Animal Pen 2.6.0 runs this only once per tick, so AviaryOwlPoseFix also does it on every frame.
         registrar.registerAviaryAnimation(ModEntities.OWL.get(), mob -> mob.setOnGround(true), FLOOR_OFFSET);
     }
 
