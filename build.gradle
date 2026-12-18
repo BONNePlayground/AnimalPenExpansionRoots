@@ -3,6 +3,8 @@ plugins {
     id 'maven-publish'
     id 'idea'
     id 'net.neoforged.moddev' version '2.0.150'
+    id 'net.darkhax.curseforgegradle' version '1.1.26'
+    id 'com.github.breadmoirai.github-release' version '2.5.2'
 }
 
 version = mod_version
@@ -247,3 +249,45 @@ tasks.register("generateDatapack", Zip) {
 }
 
 tasks.named("build") { dependsOn("generateDatapack") }
+
+import net.darkhax.curseforgegradle.TaskPublishCurseForge
+
+tasks.register('curseforge', TaskPublishCurseForge) {
+    dependsOn(jar)
+    apiToken = System.getenv("CURSEFORGE_TOKEN")
+
+    def mainFile = upload(1567604, jar)
+
+    mainFile.displayName = "${mod_id}-neoforge-${minecraft_version}-${mod_version}"
+    mainFile.changelog = file("CHANGELOG_LATEST.md").text
+    mainFile.changelogType = 'markdown'
+    mainFile.releaseType = 'release'
+
+    mainFile.addGameVersion("1.21.1")
+    mainFile.addModLoader("NeoForge")
+    mainFile.addJavaVersion("Java 21")
+    mainFile.addEnvironment("Server", "Client")
+
+    // Required dependencies
+    mainFile.addRequirement("animal-pens")
+    mainFile.addRequirement("roots")
+}
+
+githubRelease {
+    token = System.getenv("GITHUB_TOKEN") ?: ""
+    owner = "BONNePlayground"
+    repo = "AnimalPenExpansionRoots"
+    tagName = "${mod_version}-${minecraft_version}-neoforge"
+    targetCommitish = "master"
+    releaseName = "${mod_version} (NeoForge ${minecraft_version})"
+    body = file("CHANGELOG_LATEST.md").text
+    draft = false
+    prerelease = false
+    allowUploadToExisting = false
+    overwrite = false
+    releaseAssets(tasks.named('generateDatapack').map { it.archiveFile })
+}
+
+tasks.named('githubRelease') {
+    dependsOn(tasks.named('generateDatapack'))
+}
